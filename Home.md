@@ -1,47 +1,28 @@
-Welcome to the Matter wiki!
+Matter is a javascript library that provides common web application functionality such as user authentication and local/session/token storage. In order to build applications quickly, Matter uses [Tessellate](https://github.com/kypertech/tessellate) to store and manage application data.
 
-Matter is a javascript library that provides common web application functionality such as user authentication and local/session/token storage. Matter communicates with [Tessellate](http://github.com/KyperTech/tesselate) for user, auth group, as well as other application data.
+## Application Data
+Matter communicates with [Tessellate](http://github.com/KyperTech/tesselate) for users, auth groups, and other application data. This means that you must have an application on Tessellate or on your own Tessellate server in order for you to be able to control the groups.
 
-*Diagram Coming Soon*
 ## Features
 
 * Login/Logout/Signup
 * Authentication Groups
-* Auth State Persistance (jwt token)
+* Secure Auth State Persistence (jwt token + cookies)
 * Session Management/Storage
 * Authenticated request utility
 * Logger utility
 
+*Diagram Coming Soon*
 
+## Examples
+### Browser/Javascript
+* [Simple](https://github.com/KyperTech/matter/tree/master/examples/browser)
 
-## Super Dogfood
+### React
 
-### Frontend
+* [Simple](https://github.com/KyperTech/matter/tree/master/examples/React)
+* [React-Router and Redux](https://github.com/KyperTech/webpack-redux-react-matter-starter)
 
-[Tessellate's front end](https://github.com/KyperTech/tessellate/tree/master/public) uses [Grout](https://github.com/KyperTech/grout) to communicate with it's own backend for app creation/management. [Grout](https://github.com/KyperTech/grout) extends Matter (which is an ES6 Class) to have it's user authentication, authenticated request, and logging capabilities.
-
-### Backend
-When we create the Matter->Grout object on the front end, 'tessellate' is used as the application name, which means of the functionality of Tessellate runs on itself. All of the Users of Tessellate are within our Group named "users", and as the admins, we created a group named "admin".
-
-**New Grout (extended Matter) object in [Tessellate](https://github.com/KyperTech/tessellate)**
-```javascript
-//Grout extends Matter internally
-var tessellate = new Grout();
-```
-**Extending of Matter in [Grout](https://github.com/KyperTech/grout)**
-```javascript
-/**Grout Client Class
- * @ description Extending matter provides token storage and login/logout/signup capabilities
- */
-class Grout extends Matter {
-  constructor() {
-    //Call Matter with 'tessellate'
-    super('tessellate');
-  }
-}
-```
-
-Running super within an ES6 constructor calls the super class, which is Matter in this case. This pattern provides modularity through seperating the functional pieces into their own modules as well as by allowing usage of npm modules. 
-
-
-> This is currently called "tesselnception" since it is Tessellate within Tessellate but that isn't so easy to pronounce so...
+### Angular
+* [Angular 1](https://github.com/KyperTech/matter/tree/master/examples/angular1)
+* [Angular 2](https://github.com/KyperTech/matter/tree/master/examples/Angular2)
